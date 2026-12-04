@@ -2,6 +2,15 @@
 
 ![mcp_hfsql: MCP server for HFSQL Client/Server, written in WLangage with WinDev 2025](docs/social-preview.png)
 
+[![License: MIT](https://img.shields.io/github/license/EloNeva-projets/mcp_hfsql?color=A5C429)](LICENSE)
+[![MCP: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-A5C429)](https://modelcontextprotocol.io)
+[![WinDev 2025](https://img.shields.io/badge/WinDev-2025-2B2F33)](https://pcsoft.fr/windev/)
+[![WLangage](https://img.shields.io/badge/language-WLangage-2B2F33)](https://doc.pcsoft.fr/)
+[![HFSQL Client/Server](https://img.shields.io/badge/database-HFSQL%20Client%2FServer-2B2F33)](https://pcsoft.fr/hfsql/)
+![Platform: Windows](https://img.shields.io/badge/platform-Windows-2B2F33)
+![Read-only](https://img.shields.io/badge/access-read--only-A5C429)
+[![Last commit](https://img.shields.io/github/last-commit/EloNeva-projets/mcp_hfsql?color=2B2F33)](https://github.com/EloNeva-projets/mcp_hfsql/commits/main)
+
 **[English](#english)** · **[Français](#francais)**
 
 <a id="english"></a>
