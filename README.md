@@ -1,5 +1,7 @@
 # mcp_hfsql
 
+![mcp_hfsql: MCP server for HFSQL Client/Server, written in WLangage with WinDev 2025](docs/social-preview.png)
+
 **[English](#english)** · **[Français](#francais)**
 
 <a id="english"></a>
