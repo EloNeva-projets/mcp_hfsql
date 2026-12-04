@@ -1,0 +1,232 @@
+#To edit and compare internal_properties, use WINDEV integrated tools.
+#Internal properties refer to the properties of controls in windows, reports, etc.
+info :
+ name : mcp_hfsql
+ major_version : 30
+ minor_version : 0
+ type : 4097
+ description : ""
+ subtype : 0
+project :
+ identifier : 0x0
+ internal_properties : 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
+ configurations :
+  -
+    name : Exécutable Windows 64 bits
+    identifier : 0x4b01533c00123725
+    internal_properties : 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
+    configuration_id : 12817322413151105991
+    type : 1
+    description : Executable de test serveur MCP HFSQL
+    generation_directory : .\Exe\Exécutable Windows 64 bits
+    generation_name : windev_mcp_hfsql.exe
+    version :
+     major_version : 1
+     generation_version : 6
+     internal_generation_version : 6
+    language : 1
+    64bits : true
+    code_elements :
+     type_code : 159
+     p_codes : []
+  -
+    name : Service MCP HFSQL
+    identifier : 0x4b01681a00a8bb4f
+    internal_properties : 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
+    configuration_id : 11608784583873516417
+    type : 13
+    description : Service MCP HFSQL
+    generation_directory : .\Exe\Service MCP HFSQL
+    generation_name : Service MCP HFSQL.exe
+    version :
+     major_version : 1
+     generation_version : 7
+     internal_generation_version : 6
+    icon_filename : .\parametre.ico
+    language : 1
+    64bits : true
+    code_elements :
+     type_code : 159
+     p_codes : []
+ elements :
+  identifier : 0x4b01533c00113725
+  elements :
+   -
+     name : COL_HttpServeur
+     identifier : 0x4b0160f90044e342
+     internal_properties : HgAAAB4AAAAFAW2xjiuDnPIq+6AsY6Fq7dqwcF4wWZS20SE/sklNQ7UPMSInkSgk/y6oEJBAOKgQEA==
+     physical_name : .\COL_HttpServeur.wdg
+     type : 7
+   -
+     name : COL_HFSQL
+     identifier : 0x4b0160f10042c23d
+     internal_properties : HgAAAB4AAAA3Ex8DoJ2VlsgkSYruc5bvVfKYWGYoQ1OqEOF/4klN03X/XNZtS/ZyCTiiHuYa5toiIg==
+     physical_name : .\COL_HFSQL.wdg
+     type : 7
+   -
+     name : COL_OutilsMCP
+     identifier : 0x4b0160ea0040a9c3
+     internal_properties : HgAAAB4AAABQroiUE0jg++8HrKINUKSwPJOLkxcx8cd2pQ5KtXamEurE/6qVo9dVLBuFczOtVUu1vQ==
+     physical_name : .\COL_OutilsMCP.wdg
+     type : 7
+   -
+     name : COL_JsonRpc
+     identifier : 0x4b0160e2003e89b8
+     internal_properties : HgAAAB4AAACno4+TEE3lhvhU+QteZ2PY9VTc1PBa4DJSOoCYySJoWKh4ItdU7CYi+SiSbjaqVkqysg==
+     physical_name : .\COL_JsonRpc.wdg
+     type : 7
+   -
+     name : COL_Journal
+     identifier : 0x4b0160da003c6884
+     internal_properties : HgAAAB4AAADYtoCcK1DYg5cftHplJGNVTj3FTYnr02ayMvigU/ikvATuur6Nq+9tNBONayulXVO9RQ==
+     physical_name : .\COL_Journal.wdg
+     type : 7
+   -
+     name : COL_Config
+     identifier : 0x4b0160d2003a4c42
+     internal_properties : HgAAAB4AAAD2XN7C4V7W2Qll9jCrkBHpZHsju4/ZXKpKpG4yfZ7+ymKc5uZH8TEvynljXSXbpxnjYw==
+     physical_name : .\COL_Config.wdg
+     type : 7
+   -
+     name : COL_GardeSQL
+     identifier : 0x4b015fe50036abca
+     internal_properties : HgAAAB4AAABVMb3h3rvzLEK6yvjyM0lS1aCMvCwGeoBOrzEuo3iSBvrWFoWuSnv0j744gADwiHhAwA==
+     physical_name : .\COL_GardeSQL.wdg
+     type : 7
+   -
+     name : COL_Tests
+     identifier : 0x4b0161000046fe9a
+     internal_properties : HgAAAB4AAABKwLJWVRIaxdVR434xqgeZPAkLI6WPXKuCXrvlGvEbjWO/3x8qlkor9lVPqWlnE4VP1w==
+     physical_name : .\COL_Tests.wdg
+     type : 7
+   -
+     name : FEN_Supervision
+     identifier : 0x4b01684d00b48381
+     internal_properties : HgAAAB4AAABr51O3dDF5ovQwXXJ64Vcj8fCIUGw+gkxNLgCg4TpYoFiIG+jNM5qOFTSuCopGMqZu9g==
+     physical_name : .\FEN_Supervision.wdw
+     type : 2
+     configurations :
+      -
+        configuration_id : 11608784583873516417
+        excluded : true
+  other_elements : []
+  array_of_analysis : []
+  net_assemblies : []
+  uwp_api : []
+  external_components : []
+  internal_components : []
+ report_and_queries_enabled : false
+ data_directory : <RepExeOuRepDonneesCommun>
+ wd_color_palette :
+  - .\Themes\WD\300 Eleven_Palette\Eleven_Palette.wdpalette
+ user_groupware_executable :
+  internal_properties : HgAAAB4AAADCxDply4lZduY5iJcZcRAdFnI6dCgR9v+gMChE/j2bunylrNPTx1KgBhX4IP2upmyQXqwFfqPm6QVFnbvVq3I4DsFCNPA4i3sqSitKtDC7v5eT
+  connections_history : true
+ user_groupware_site :
+  internal_properties : HgAAAB4AAADCxDply4lZduY5iJcZcRAdFnI6dCgR9v+gMChE/j2bunylrNPTx1KgBhX4IP2upmyQXqwFfqPm6QVFnbvVq3I4DsFCNPA4i3sqSitKtDC7v5eT
+  connections_history : true
+ languages :
+  - fr-FR
+ wb_style_sheet : ""
+ code_elements :
+  type_code : 0
+  p_codes :
+   -
+     code : |1-
+      // =============================================================================
+      // Élément WinDev : code du projet mcp_hfsql
+      // (Explorateur de projet > clic droit sur le projet > Code)
+      //
+      // Le code d'initialisation du projet porte aussi ses DÉCLARATIONS GLOBALES.
+      // En WinDev 2025, une variable déclarée dans une collection de procédures n'est
+      // visible que des procédures de cette collection : toutes les variables
+      // partagées entre collections (ou lues par FEN_Supervision) sont donc déclarées
+      // ici. Les constantes, elles, restent dans leurs collections.
+      //
+      // Deux configurations partagent ce code :
+      //   - "Exécutable Windows 64 bits" (mise au point) : première fenêtre
+      //     FEN_Supervision, qui démarre et arrête le serveur ;
+      //   - "Service MCP HFSQL" (production) : le serveur démarre dès l'initialisation.
+      // Le nom de la configuration service dans <COMPILE SI> doit être identique à
+      // celui donné dans l'assistant de création de la configuration.
+      // =============================================================================
+      
+      
+      // -----------------------------------------------------------------------------
+      // [Initialisation du projet]
+      // -----------------------------------------------------------------------------
+      // --- Configuration, renseignée par ConfigCharge (COL_Config)
+      // [HTTP]
+      gsHttpAdresse			est une chaîne	= "127.0.0.1"
+      gnHttpPort				est un entier	= 8080
+      gsHttpChemin			est une chaîne	= "/mcp"
+      gnHttpCorpsMax			est un entier	= 1048576	// octets
+      gnHttpDélaiLectureCs	est un entier	= 1000		// centièmes de seconde (10 s)
+      gtabOriginesAutorisées	est un tableau de chaînes	// vide : tout en-tête Origin est refusé
+      gsJetonAuth				est une chaîne				// jamais journalisé
+      // [HFSQL]
+      gsHFServeur				est une chaîne	= "localhost:4900"
+      gsHFBase				est une chaîne
+      gsHFUtilisateur			est une chaîne
+      gsHFMotDePasse			est une chaîne				// jamais journalisé
+      // [MCP]
+      gtabVersionsProtocole	est un tableau de chaînes	// la première est la version préférée
+      gnLimiteDéfaut			est un entier	= 50
+      gnLimiteMax				est un entier	= 100
+      gtabTablesAutorisées	est un tableau de chaînes	// en majuscules ; vide = toutes les tables
+      gtabColonnesMasquées	est un tableau de chaînes	// en majuscules, "TABLE.COLONNE" ou "*.COLONNE"
+      gbErreursDétaillées		est un booléen	= Faux
+      // [Journal]
+      gsRepJournal			est une chaîne
+      gsNiveauJournal			est une chaîne	= "INFO"	// DEBUG, INFO, AVERT, ERREUR
+      gbConfigChargée			est un booléen	= Faux
+      
+      // --- État du serveur (COL_HttpServeur, lu par FEN_Supervision)
+      gbServeurActif			est un booléen	= Faux
+      gnRequêtesTraitées		est un entier	= 0
+      gdhServeurDémarrage		est une DateHeure
+      
+      // --- Initialisation
+      SI PAS ConfigCharge() ALORS
+      	JournalEcrit(JOURNAL_ERREUR, "Projet", "Configuration invalide : voir les lignes précédentes du journal.")
+      FIN
+      
+      <COMPILE SI Configuration = "Service MCP HFSQL">
+      	SI PAS ServeurDémarre() ALORS
+      		JournalEcrit(JOURNAL_ERREUR, "Service", "Le serveur MCP n'a pas pu démarrer.")
+      	FIN
+      <FIN>
+      
+      quand EXCEPTION
+      	trace (ExceptionInfo(errComplet))
+      	stop
+      FIN
+     type : 196608
+   -
+     code : |1+
+      COL_HttpServeur.ServiceBoucle()
+     type : 196622
+   -
+     code : |1+
+      // -----------------------------------------------------------------------------
+      // [Fermeture du projet]
+      // -----------------------------------------------------------------------------
+      ServeurArrête()
+      HFSQLDéconnecte()
+     type : 196610
+   -
+     type : 196627
+     enabled : false
+ code_parameters :
+  internal_properties : HgAAAB4AAADXPUOq6bQdTI/fs1mC0I6nimWl2G84EsAbne5i32IM05uoRA==
+  original_name : mcp_windev
+rad :
+ internal_properties : HgAAAB4AAABhIL0UXeZmxDJxY3Xy0Q==
+project_explorer :
+ explorer_type : project
+resources :
+ string_res :
+  identifier : 0x0
+  internal_properties : HgAAAB4AAACm76HWfKGWp33VjXInA4cRlqArlgTTA862QGt72W2ld5Y=
+custom_note :
+ internal_properties : HgAAAB4AAAAd98VSJfHHqE3P0QHwrwdhn7ig8dWBR6valpUTgnAMTVXiDg==

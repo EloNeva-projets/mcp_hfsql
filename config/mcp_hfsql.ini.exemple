@@ -1,0 +1,132 @@
+; =============================================================================
+; Configuration du serveur MCP HFSQL (WinDev 2025)
+; Copier ce fichier sous le nom mcp_hfsql.ini à côté de l'exécutable
+; (ou du service), puis l'adapter.
+;
+; FICHIER LU : paramètre /config=<chemin> de la ligne de commande, sinon
+; variable d'environnement MCP_CONFIG, sinon mcp_hfsql.ini à côté de
+; l'exécutable. Un chemin relatif part du répertoire de l'exécutable. Un fichier
+; désigné par /config ou MCP_CONFIG doit exister (sinon refus de démarrer).
+;
+; SURCHARGE : chaque clé peut être remplacée par une variable d'environnement
+; MCP_<SECTION>_<CLE>, prioritaire sur ce fichier. Pour la section [MCP] :
+; MCP_<CLE>. Exemples : MCP_HFSQL_BASE, MCP_HFSQL_SERVEUR, MCP_HTTP_PORT,
+; MCP_TABLES_AUTORISEES, MCP_JOURNAL_NIVEAU. L'origine de chaque valeur est
+; écrite dans le journal au démarrage (jamais la valeur d'un secret).
+;
+; SECRETS (jeton et mot de passe HFSQL) : ne pas les écrire ici en production.
+; Ordre de recherche :
+;   1. variable d'environnement nommée par jeton_variable / mot_de_passe_variable
+;      (par défaut MCP_AUTH_TOKEN et MCP_HFSQL_MOTDEPASSE) ;
+;   2. première ligne du fichier jeton_fichier / mot_de_passe_fichier, à
+;      protéger par les droits NTFS (lecture pour le seul compte du service) ;
+;   3. clé jeton / mot_de_passe de ce fichier (mise au point uniquement).
+; Pour un service Windows, préférer des variables propres au service (clé de
+; registre Environment du service) à des variables machine : voir le guide
+; d'intégration.
+; =============================================================================
+
+[HTTP]
+; Adresse d'écoute. 127.0.0.1 : accessible seulement en local, derrière le
+; reverse proxy TLS (Traefik). 0.0.0.0 : toutes les interfaces (à éviter sans TLS).
+adresse=127.0.0.1
+port=8080
+chemin=/mcp
+; Taille maximale du corps d'une requête, en octets
+corps_max_octets=1048576
+; Délai d'attente de lecture sur la socket, en centièmes de seconde (1000 = 10 s)
+delai_lecture_cs=1000
+; Origines (en-tête Origin) acceptées, séparées par des virgules. Vide : toute
+; requête portant un en-tête Origin est refusée (403). Les clients MCP hors
+; navigateur n'envoient pas cet en-tête.
+origines_autorisees=
+; Variable d'environnement qui porte le jeton (défaut MCP_AUTH_TOKEN). Lui donner un
+; nom propre à l'instance quand plusieurs serveurs tournent sur la machine.
+jeton_variable=MCP_AUTH_TOKEN
+; Fichier dont la première ligne est le jeton (si la variable est vide)
+jeton_fichier=
+; Jeton en clair, mise au point uniquement
+jeton=
+
+[HFSQL]
+; Réglages communs à toutes les bases exposées (chaque base peut les
+; surcharger dans sa section [Base_<NOM>], voir en fin de fichier).
+; Serveur HFSQL Client/Serveur : hôte:port
+serveur=localhost:4900
+; Base par défaut (utilisée quand l'agent ne précise pas d'argument 'base')
+base=MCP_TEST
+; Autres bases exposées par le même serveur MCP, séparées par des virgules.
+; Le nom (lettres, chiffres, _) est celui que voit l'agent (outil
+; hfsql_lister_bases, argument 'base' des autres outils).
+bases=
+; Utilisateur HFSQL à droits restreints (lecture seule, tables exposées uniquement)
+utilisateur=mcp_lecteur
+; Variable d'environnement qui porte le mot de passe (défaut MCP_HFSQL_MOTDEPASSE)
+mot_de_passe_variable=MCP_HFSQL_MOTDEPASSE
+; Fichier dont la première ligne est le mot de passe (si la variable est vide)
+mot_de_passe_fichier=
+; Mot de passe en clair, mise au point uniquement
+mot_de_passe=
+; Cryptage de la connexion au serveur HFSQL : non, rc5_12 ou rc5_16 (selon le
+; réglage du serveur HFSQL ; obligatoire si le serveur exige une connexion chiffrée)
+cryptage=non
+; Mot de passe des fichiers de données (fichiers protégés ou cryptés), appliqué
+; par HPasse à chaque table. Mêmes sources qu'un autre secret :
+; mot_de_passe_fichiers_variable (défaut MCP_HFSQL_MDP_FICHIERS),
+; mot_de_passe_fichiers_fichier, puis mot_de_passe_fichiers (mise au point).
+mot_de_passe_fichiers_variable=MCP_HFSQL_MDP_FICHIERS
+mot_de_passe_fichiers_fichier=
+mot_de_passe_fichiers=
+
+[MCP]
+; Versions du protocole MCP acceptées ; la première est la version préférée
+versions_protocole=2025-11-25,2025-06-18,2025-03-26
+limite_defaut=50
+limite_max=100
+; Tables exposées, séparées par des virgules. Vide : toutes les tables que
+; l'utilisateur HFSQL peut lister.
+tables_autorisees=MCP_TEST_CLIENT,MCP_TEST_LIGNE
+; Colonnes masquées : TABLE.COLONNE, *.COLONNE ou COLONNE. Retirées de
+; hfsql_decrire_table et des résultats de requête. Dans une requête, la table
+; d'origine d'une colonne est inconnue : toute règle sur ce nom de colonne
+; s'applique. Un alias (SELECT MotDePasse AS x) contourne ce masquage : la vraie
+; protection d'une colonne sensible reste les droits HFSQL.
+colonnes_masquees=MCP_TEST_CLIENT.MotDePasse
+; 1 : renvoie au client le message d'erreur HFSQL (utile à l'agent pour
+; corriger sa syntaxe SQL, mais peut révéler des détails de structure).
+; 0 : message générique et identifiant d'incident (détail dans le journal).
+erreurs_detaillees=0
+; Longueur maximale d'une valeur texte renvoyée (mémo, JSON...), en caractères :
+; au-delà, la valeur est tronquée et sa longueur d'origine indiquée. Un contenu
+; binaire (mémo image...) est remplacé par "<binaire N octets>".
+taille_max_valeur=2000
+; Taille maximale cumulée des lignes d'un résultat, en caractères JSON : au-delà,
+; la lecture s'arrête (tronque = tronque_taille = true).
+taille_max_reponse=1000000
+
+[Journal]
+; Vide : sous-répertoire Journal à côté de l'exécutable
+repertoire=
+; DEBUG, INFO, AVERT ou ERREUR. En DEBUG, le texte SQL exécuté est journalisé.
+niveau=INFO
+
+; =============================================================================
+; Section facultative par base exposée : [Base_<NOM>]. Toute clé absente est
+; héritée de [HFSQL] (serveur, utilisateur, mot de passe) ou de [MCP]
+; (tables_autorisees, colonnes_masquees). Chaque clé peut aussi venir d'une
+; variable d'environnement MCP_BASE_<NOM>_<CLE> (ex. MCP_BASE_COMPTA_SERVEUR).
+; Le mot de passe de [HFSQL] n'est hérité que si l'utilisateur est le même.
+; =============================================================================
+;[Base_COMPTA]
+;description=Comptabilité : écritures, comptes, tiers
+; Nom réel de la base sur le serveur (défaut : le nom de la section)
+;base=COMPTA_2026
+;serveur=srv-hfsql:4900
+;utilisateur=mcp_compta
+;mot_de_passe_variable=MCP_COMPTA_MOTDEPASSE
+;mot_de_passe_fichier=
+;cryptage=rc5_16
+;mot_de_passe_fichiers_variable=MCP_COMPTA_MDP_FICHIERS
+; * : toutes les tables (lève la restriction héritée de [MCP])
+;tables_autorisees=*
+;colonnes_masquees=*.IBAN

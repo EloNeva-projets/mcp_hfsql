@@ -1,0 +1,49 @@
+# .gitignore for WINDEV, WEBDEV and WINDEV Mobile projects
+#
+# WINDEV – WEBDEV – WINDEV Mobile
+Backup
+Bin
+cache.gestion de sources
+Corbeille
+Groupware
+Lastsave
+Sauvegarde
+.tmp
+*.cache
+*.cpl
+*.env
+*.rep
+*.waudit
+*.wdcoverage
+*.wpf
+HstDuree.log
+#
+#WEBDEV
+*\res
+*.awl
+*.awp
+#
+# WINDEV Mobile 
+android
+*.xcode.gen
+#
+# mcp_hfsql : fichiers locaux à ne jamais publier
+# Exécutables générés, DLL WinDev, journaux et configuration réelle (secrets)
+Exe/
+Journal/
+*.log
+# Configuration réelle : seul config/mcp_hfsql.ini.exemple est publié
+mcp_hfsql.ini
+mcp_windev.ini
+# Fichiers secrets (jeton, mots de passe) s'ils sont rangés dans le dépôt
+secrets/
+# Rapports de Test-BaseReelle.ps1 (structure d'une base réelle)
+rapport_*.md
+# Préférences locales WinDev et personnalisation du dossier Windows
+Historique
+*.ctx
+*.wdu
+desktop.ini
+Folder.ico
+# Gabarit Eleven de PC SOFT (installé avec WinDev 2025, non redistribué ici)
+Themes/

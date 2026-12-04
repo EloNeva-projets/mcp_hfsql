@@ -1,0 +1,4 @@
+# Fichiers conservés octet pour octet : les fichiers du projet WinDev (.wdp,
+# .wdg, .wdw) sont en CRLF et le script outils/Convert-WlVersWdg.ps1 les relit
+# tels quels. Aucune conversion de fin de ligne par Git.
+* -text
