@@ -6,15 +6,9 @@
 
 ## English: HFSQL MCP server in WinDev 2025
 
-An **MCP** (Model Context Protocol) server written in **WLangage with WinDev 2025**. It lets an MCP client or an AI agent query an **HFSQL Client/Server** database **read-only**, without an ODBC driver. The requirements are described in [`cahier_des_charges.md`](cahier_des_charges.md) (in French).
+An **MCP** (Model Context Protocol) server written in **WLangage with WinDev 2025**. It lets an MCP client or an AI agent query an **HFSQL Client/Server** database **read-only**, without an ODBC driver.
 
 The code, the tool names and the configuration keys are in French (for example `hfsql_lister_tables`, `[HTTP] jeton_fichier`). The tables below give their meaning.
-
-> **Status (2026-11-23)**: the project compiles without errors under WinDev 2025. The unit tests (114) pass, and the end-to-end tests (`tests/Test-McpServeur.ps1`) pass **64/64** against a local HFSQL Client/Server instance, in the debug executable configuration, with two databases exposed. A real database with an RC5-encrypted connection, password-protected files, image memos, JSON items and date-times is read correctly (`tests/Test-BaseReelle.ps1`). Connecting a real MCP client remains to be validated. The WinDev 2025 quirks encountered and the known limitations are described in §3 of [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md).
->
-> **Renaming (2026-12-04)**: the WinDev project is now called `mcp_hfsql` (`mcp_hfsql.wdp`). The debug executable becomes `windev_mcp_hfsql.exe` (formerly `mcp_windev.exe`), and the default configuration file becomes `mcp_hfsql.ini` (formerly `mcp_windev.ini`). The secrets directory used in the examples (`C:\ProgramData\mcp_windev\`) keeps the old name. After renaming and recompiling, the unit tests (114) pass again and the end-to-end tests pass **64/64**, with `mcp_hfsql.ini` read by default.
->
-> **Windows service (2026-12-04)**: validated. The service was installed with `sc.exe` under the LocalSystem account. It reads the token from the secret file (`[HTTP] jeton_fichier`) and exposes a single database. The end-to-end tests pass **63/63**, once right after startup and again a few minutes later. There is one test fewer than with the debug executable because the script adds one test for each database exposed besides the default one. For the service to stay up after the project initialization, the `ServiceBoucle` procedure must be declared as the loop procedure of the Service configuration. Otherwise the application exits immediately and Windows reports error 1067.
 
 ### Features
 
@@ -61,7 +55,8 @@ mcp_hfsql/
 ├── cahier_des_charges.md          initial requirements (French)
 ├── mcp_hfsql.wdp, *.wdg           WinDev 2025 project (text format)
 ├── sources_wl/                    WLangage code, one file per WinDev element
-│   ├── LISEZMOI_integration.md    detailed integration guide (French)
+│   ├── INTEGRATION_GUIDE.md       detailed integration guide
+│   ├── LISEZMOI_integration.md    same guide, in French
 │   ├── COL_Config.wl              configuration
 │   ├── COL_Journal.wl             technical log
 │   ├── COL_HttpServeur.wl         HTTP server on sockets
@@ -89,7 +84,7 @@ Prerequisites: WinDev 2025, an HFSQL Client/Server instance, and PowerShell 7 fo
 
 The template used by the supervision window ("300 Eleven_Palette") belongs to PC SOFT. It is installed with WinDev 2025 and is not included in this repository (the `Themes/` folder is excluded). If WinDev does not find it when opening the project, reapply it from *Project > Description > Style*.
 
-1. **Integrate the code** into the project: create the collections, the window and the project code from `sources_wl/`, as described in [`LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md) (§2), then compile.
+1. **Integrate the code** into the project: create the collections, the window and the project code from `sources_wl/`, as described in [`INTEGRATION_GUIDE.md`](sources_wl/INTEGRATION_GUIDE.md) (§2), then compile.
 2. **Prepare the databases**: create the `MCP_TEST` database, run `tests/base_test.sql` in the HFSQL Control Center, then create the `mcp_lecteur` user with read permission only. To test several databases, also create `MCP_TEST2` on the same server, run `tests/base_test2.sql` on it, give `mcp_lecteur` read permission only on this database, then expose it in `mcp_hfsql.ini` (`[HFSQL] bases=MCP_TEST2` and a `[Base_MCP_TEST2]` section with `tables_autorisees=*`).
 3. **Configure**: copy `config/mcp_hfsql.ini.exemple` to `mcp_hfsql.ini` next to the executable, then set the secrets:
 
@@ -126,7 +121,7 @@ The INI file read is, in order of priority:
 2. otherwise the one given by the `MCP_CONFIG` variable;
 3. otherwise `mcp_hfsql.ini` next to the executable.
 
-The startup log shows where each value comes from. The details, per-service secrets and the multi-database case are described in §4 bis of the [integration guide](sources_wl/LISEZMOI_integration.md).
+The startup log shows where each value comes from. The details, per-service secrets and the multi-database case are described in §4 bis of the [integration guide](sources_wl/INTEGRATION_GUIDE.md).
 
 | Section | Main keys |
 |---|---|
@@ -166,7 +161,8 @@ Exit codes of `Test-McpServeur.ps1`: `0` if everything passes, `1` on failure, `
 ### Documentation
 
 - [`cahier_des_charges.md`](cahier_des_charges.md): requirements (French).
-- [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md): step-by-step integration, API points to check, Windows service configuration, Traefik, known limitations (French).
+- [`sources_wl/INTEGRATION_GUIDE.md`](sources_wl/INTEGRATION_GUIDE.md): step-by-step integration, API points to check, Windows service configuration, Traefik, known limitations.
+- [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md): the same guide in French (reference version).
 
 ### License
 
@@ -178,13 +174,7 @@ This project is released under the [MIT](LICENSE) license, © 2026 LG-EloNeva. W
 
 ## Français : serveur MCP HFSQL en WinDev 2025
 
-Serveur **MCP** (Model Context Protocol) écrit en **WLangage sous WinDev 2025**. Il permet à un client ou à un agent IA d'interroger une base **HFSQL Client/Serveur** en **lecture seule**, sans driver ODBC. Le besoin est décrit dans [`cahier_des_charges.md`](cahier_des_charges.md).
-
-> **État (23/11/2026)** : le projet compile sans erreur sous WinDev 2025. Les tests unitaires (114) passent, et les tests de bout en bout (`tests/Test-McpServeur.ps1`) donnent **64/64** sur un serveur HFSQL Client/Serveur local, dans la configuration exécutable de mise au point, avec deux bases exposées. Une base réelle avec connexion chiffrée RC5, fichiers protégés par mot de passe, mémos image, rubriques JSON et dates-heures se lit correctement (`tests/Test-BaseReelle.ps1`). Le branchement d'un client MCP réel reste à valider. Les particularités de WinDev 2025 rencontrées et les limites connues sont décrites au §3 de [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md).
->
-> **Renommage (04/12/2026)** : le projet WinDev s'appelle désormais `mcp_hfsql` (`mcp_hfsql.wdp`). L'exécutable de mise au point devient `windev_mcp_hfsql.exe` (au lieu de `mcp_windev.exe`), et le fichier de configuration par défaut devient `mcp_hfsql.ini` (au lieu de `mcp_windev.ini`). Le répertoire des secrets utilisé dans les exemples (`C:\ProgramData\mcp_windev\`) garde l'ancien nom. Après le renommage et la recompilation, les tests unitaires (114) passent de nouveau et les tests de bout en bout donnent **64/64**, avec le fichier `mcp_hfsql.ini` lu par défaut.
->
-> **Service Windows (04/12/2026)** : validé. Le service a été installé avec `sc.exe` sous le compte LocalSystem. Il lit le jeton dans le fichier secret (`[HTTP] jeton_fichier`) et n'expose qu'une base. Les tests de bout en bout donnent **63/63**, une première fois juste après le démarrage puis une seconde fois quelques minutes plus tard. Il y a un test de moins qu'avec l'exécutable de test parce que le script ajoute un test par base exposée en plus de la base par défaut. Pour que le service reste actif après l'initialisation du projet, la procédure `ServiceBoucle` doit être déclarée comme traitement en boucle de la configuration Service. Sinon, l'application se termine aussitôt et Windows signale l'erreur 1067.
+Serveur **MCP** (Model Context Protocol) écrit en **WLangage sous WinDev 2025**. Il permet à un client ou à un agent IA d'interroger une base **HFSQL Client/Serveur** en **lecture seule**, sans driver ODBC.
 
 ### Fonctionnalités
 
@@ -232,6 +222,7 @@ mcp_hfsql/
 ├── mcp_hfsql.wdp, *.wdg           projet WinDev 2025 (format texte)
 ├── sources_wl/                    code WLangage, un fichier par élément WinDev
 │   ├── LISEZMOI_integration.md    guide d'intégration détaillé
+│   ├── INTEGRATION_GUIDE.md       même guide, en anglais
 │   ├── COL_Config.wl              configuration
 │   ├── COL_Journal.wl             journal technique
 │   ├── COL_HttpServeur.wl         serveur HTTP sur sockets
@@ -337,6 +328,7 @@ Codes de sortie de `Test-McpServeur.ps1` : `0` si tout passe, `1` en cas d'éche
 
 - [`cahier_des_charges.md`](cahier_des_charges.md) : besoin et exigences.
 - [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md) : intégration pas à pas, points d'API à vérifier, configuration Service Windows, Traefik, limites connues.
+- [`sources_wl/INTEGRATION_GUIDE.md`](sources_wl/INTEGRATION_GUIDE.md) : traduction anglaise du guide d'intégration.
 
 ### Licence
 
