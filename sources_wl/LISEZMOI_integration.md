@@ -1,6 +1,6 @@
 # Serveur MCP HFSQL en WinDev 2025 : guide d'intégration
 
-Ce dossier contient le code WLangage du serveur MCP défini par `cahier_des_charges.md`. Le code est découpé par élément WinDev, à créer dans l'éditeur. Les fichiers du projet (`.wdp`, `.wdg`) ne sont jamais modifiés directement, car leurs `internal_properties` sont chiffrés.
+Ce dossier contient le code WLangage du serveur MCP. Le code est découpé par élément WinDev, à créer dans l'éditeur. Les fichiers du projet (`.wdp`, `.wdg`) ne sont jamais modifiés directement, car leurs `internal_properties` sont chiffrés.
 
 ## 1. Contenu livré
 
@@ -239,7 +239,7 @@ Le serveur implémente le transport Streamable HTTP en mode réponse JSON unique
 pwsh -File tests\Test-McpServeur.ps1 -Url http://127.0.0.1:8080/mcp -Jeton $env:MCP_AUTH_TOKEN
 ```
 
-Le code de sortie vaut 0 si tous les cas passent, 1 en cas d'échec et 2 si le serveur est injoignable. Les cas couverts reprennent le CDC §5 :
+Le code de sortie vaut 0 si tous les cas passent, 1 en cas d'échec et 2 si le serveur est injoignable. Les cas couverts :
 - initialisation MCP ;
 - listage des tables ;
 - description de schéma ;

@@ -52,7 +52,6 @@ COL_Config (INI + environment variables)   COL_Journal (daily log, incidents)
 ```
 mcp_hfsql/
 ├── LICENSE                        MIT licence
-├── cahier_des_charges.md          initial requirements (French)
 ├── mcp_hfsql.wdp, *.wdg           WinDev 2025 project (text format)
 ├── sources_wl/                    WLangage code, one file per WinDev element
 │   ├── INTEGRATION_GUIDE.md       detailed integration guide
@@ -160,7 +159,6 @@ Exit codes of `Test-McpServeur.ps1`: `0` if everything passes, `1` on failure, `
 
 ### Documentation
 
-- [`cahier_des_charges.md`](cahier_des_charges.md): requirements (French).
 - [`sources_wl/INTEGRATION_GUIDE.md`](sources_wl/INTEGRATION_GUIDE.md): step-by-step integration, API points to check, Windows service configuration, Traefik, known limitations.
 - [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md): the same guide in French (reference version).
 
@@ -218,7 +216,6 @@ COL_Config (INI + variables d'environnement)   COL_Journal (journal quotidien, i
 ```
 mcp_hfsql/
 ├── LICENSE                        licence MIT
-├── cahier_des_charges.md          besoin initial
 ├── mcp_hfsql.wdp, *.wdg           projet WinDev 2025 (format texte)
 ├── sources_wl/                    code WLangage, un fichier par élément WinDev
 │   ├── LISEZMOI_integration.md    guide d'intégration détaillé
@@ -326,7 +323,6 @@ Codes de sortie de `Test-McpServeur.ps1` : `0` si tout passe, `1` en cas d'éche
 
 ### Documentation
 
-- [`cahier_des_charges.md`](cahier_des_charges.md) : besoin et exigences.
 - [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md) : intégration pas à pas, points d'API à vérifier, configuration Service Windows, Traefik, limites connues.
 - [`sources_wl/INTEGRATION_GUIDE.md`](sources_wl/INTEGRATION_GUIDE.md) : traduction anglaise du guide d'intégration.
 

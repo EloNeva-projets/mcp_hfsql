@@ -2,7 +2,7 @@
 
 *English translation of [`LISEZMOI_integration.md`](LISEZMOI_integration.md) (French). Code identifiers, configuration keys, WinDev menu names and WinDev messages are left in French, as they appear in the code and in a French WinDev installation; a translation is given in parentheses where useful.*
 
-This folder contains the WLangage code of the MCP server defined in `cahier_des_charges.md` (requirements). The code is split by WinDev element, to be created in the editor. The project files (`.wdp`, `.wdg`) are never edited directly, because their `internal_properties` are encrypted.
+This folder contains the WLangage code of the MCP server. The code is split by WinDev element, to be created in the editor. The project files (`.wdp`, `.wdg`) are never edited directly, because their `internal_properties` are encrypted.
 
 ## 1. Delivered content
 
@@ -243,7 +243,7 @@ The server implements the Streamable HTTP transport in JSON-response-only mode:
 pwsh -File tests\Test-McpServeur.ps1 -Url http://127.0.0.1:8080/mcp -Jeton $env:MCP_AUTH_TOKEN
 ```
 
-The exit code is 0 if all cases pass, 1 on failure and 2 if the server cannot be reached. The cases covered follow §5 of the requirements:
+The exit code is 0 if all cases pass, 1 on failure and 2 if the server cannot be reached. The cases covered:
 - MCP initialization;
 - table listing;
 - schema description;

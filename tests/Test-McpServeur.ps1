@@ -4,7 +4,7 @@
     Tests de validation de bout en bout du serveur MCP HFSQL (WinDev 2025).
 
 .DESCRIPTION
-    Couvre le jeu de tests du cahier des charges : initialisation MCP, listage
+    Couvre : initialisation MCP, listage
     des tables, description de schéma, SELECT borné, rejet des requêtes
     d'écriture et rejet des appels non authentifiés. Couvre aussi les codes
     HTTP (202, 401, 403, 404, 405, 400) et les erreurs JSON-RPC.
