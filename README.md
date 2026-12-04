@@ -10,6 +10,7 @@
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-2B2F33)
 ![Read-only](https://img.shields.io/badge/access-read--only-A5C429)
 [![Last commit](https://img.shields.io/github/last-commit/EloNeva-projets/mcp_hfsql?color=2B2F33)](https://github.com/EloNeva-projets/mcp_hfsql/commits/main)
+[![Website](https://img.shields.io/badge/website-eloneva--projets.github.io%2Fmcp__hfsql-A5C429)](https://eloneva-projets.github.io/mcp_hfsql/)
 
 **[English](#english)** · **[Français](#francais)**
 
@@ -170,6 +171,7 @@ Exit codes of `Test-McpServeur.ps1`: `0` if everything passes, `1` on failure, `
 
 ### Documentation
 
+- [Website](https://eloneva-projets.github.io/mcp_hfsql/): project presentation page, in English and French.
 - [`sources_wl/INTEGRATION_GUIDE.md`](sources_wl/INTEGRATION_GUIDE.md): step-by-step integration, API points to check, Windows service configuration, Traefik, known limitations.
 - [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md): the same guide in French (reference version).
 
@@ -334,6 +336,7 @@ Codes de sortie de `Test-McpServeur.ps1` : `0` si tout passe, `1` en cas d'éche
 
 ### Documentation
 
+- [Site web](https://eloneva-projets.github.io/mcp_hfsql/?lang=fr) : page de présentation du projet, en anglais et en français.
 - [`sources_wl/LISEZMOI_integration.md`](sources_wl/LISEZMOI_integration.md) : intégration pas à pas, points d'API à vérifier, configuration Service Windows, Traefik, limites connues.
 - [`sources_wl/INTEGRATION_GUIDE.md`](sources_wl/INTEGRATION_GUIDE.md) : traduction anglaise du guide d'intégration.
 
